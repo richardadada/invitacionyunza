@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+/* --- FONDO MEJORADO --- */
+.background-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.main-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Asegura que los globos cubran todo */
+    opacity: 0.6;
+}
+
+.bg-yunza {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150%;
+    max-width: 800px;
+    opacity: 0.5;
+    z-index: 2;
+}
+
+.bg-pilsen {
+    position: absolute;
+    width: 250px;
+    z-index: 3;
+    animation: float 5s ease-in-out infinite alternate;
+}
+.p1 { top: 10%; left: 5%; }
+.p2 { top: 25%; right: 5%; animation-delay: 2s; }
+
+@keyframes float {
+    from { transform: translateY(0) rotate(0deg); }
+    to { transform: translateY(-30px) rotate(10deg); }
+}
+
+/* --- SOBRE --- */
+.container {
+    position: relative;
+    z-index: 10;
+    width: 330px;
+    height: 220px;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #b8860b;
+    border-radius: 0 0 10px 10px;
+    cursor: pointer;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+    transition: transform 0.8s ease-in-out;
+    overflow: hidden; 
+}
+
+.envelope.open {
+    overflow: visible;
+    transform: translateY(180px); /* El sobre baja para dejar espacio a la carta */
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    border-left: 165px solid transparent;
+    border-right: 165px solid transparent;
+    border-top: 120px solid #d4af37;
+    transform-origin: top;
+    transition: transform 0.6s ease-in-out;
+    z-index: 5;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.front {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #e8c65c;
+    clip-path: polygon(0 35%, 50% 10%, 100% 35%, 100% 100%, 0 100%);
+    z-index: 4;
+}
+
+/* --- LA TARJETA (CORRECCIÓN FINAL) --- */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90vw; /* Usa casi todo el ancho de la pantalla */
+    max-width: 320px;
+    height: 75vh; /* Altura máxima del 75% de la pantalla del celular */
+    max-height: 550px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    z-index: 2;
+    opacity: 0;
+    
+    /* Centrado dinámico */
+    transform: translate(-50%, 0%); 
+    transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s;
+    
+    /* ESTO PERMITE LEER LA PARTE DE ARRIBA Y ABAJO SIEMPRE */
+    overflow-y: auto; 
+    padding: 5px;
+}
+
+.envelope.open .card {
+    /* translate(-50%, -105%) la deja en el centro vertical exacto */
+    transform: translate(-50%, -108%); 
+    opacity: 1;
+    z-index: 10;
+}
+
+.invitation-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+}
+
+.tap-hint {
+    position: absolute;
+    bottom: -70px;
+    width: 100%;
+    text-align: center;
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px #000;
+}
